@@ -6,7 +6,7 @@ import { updateField } from "@/lib/action"; // Akan dibuat nanti
 import { type putBlobResult } from "@vercel/blob";
 import { IoCloudUploadOutline, IoTrashOutline } from "react-icons/io5";
 import Image from "next/image";
-import { Amenities, SportType } from "@/app/generated/prisma/client"; // Import type prisma
+import { Amenities, SportType } from "@/lib/definitions"; // ✅ PAKE INI
 import clsx from "clsx";
 import { useActionState } from "react";
 

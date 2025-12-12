@@ -1,15 +1,20 @@
+-- CreateEnum
+CREATE TYPE "SportType" AS ENUM ('FUTSAL', 'BASKETBALL', 'BADMINTON', 'MINI_SOCCER', 'TENNIS');
+
 -- CreateTable
-CREATE TABLE "Room" (
+CREATE TABLE "Field" (
     "id" TEXT NOT NULL,
     "name" TEXT NOT NULL,
     "description" TEXT NOT NULL,
     "image" TEXT NOT NULL,
-    "price" INTEGER NOT NULL,
+    "pricePerHour" INTEGER NOT NULL,
     "capacity" INTEGER NOT NULL DEFAULT 1,
+    "type" "SportType" NOT NULL,
+    "address" TEXT,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(3) NOT NULL,
 
-    CONSTRAINT "Room_pkey" PRIMARY KEY ("id")
+    CONSTRAINT "Field_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateTable
@@ -23,12 +28,12 @@ CREATE TABLE "Amenities" (
 );
 
 -- CreateTable
-CREATE TABLE "RoomAmenties" (
+CREATE TABLE "FieldAmenities" (
     "id" TEXT NOT NULL,
-    "roomId" TEXT NOT NULL,
+    "fieldId" TEXT NOT NULL,
     "amenitiesId" TEXT NOT NULL,
 
-    CONSTRAINT "RoomAmenties_pkey" PRIMARY KEY ("id")
+    CONSTRAINT "FieldAmenities_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateTable
@@ -38,7 +43,7 @@ CREATE TABLE "Reservation" (
     "endDate" TIMESTAMP(3) NOT NULL,
     "price" INTEGER NOT NULL,
     "userId" TEXT NOT NULL,
-    "roomId" TEXT NOT NULL,
+    "fieldId" TEXT NOT NULL,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(3) NOT NULL,
 
@@ -92,6 +97,21 @@ CREATE TABLE "Account" (
     CONSTRAINT "Account_pkey" PRIMARY KEY ("provider","providerAccountId")
 );
 
+-- CreateTable
+CREATE TABLE "Message" (
+    "id" TEXT NOT NULL,
+    "name" TEXT NOT NULL,
+    "email" TEXT NOT NULL,
+    "subject" TEXT,
+    "message" TEXT NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "Message_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateIndex
+CREATE UNIQUE INDEX "Amenities_name_key" ON "Amenities"("name");
+
 -- CreateIndex
 CREATE UNIQUE INDEX "Payment_reservationId_key" ON "Payment"("reservationId");
 
@@ -99,16 +119,16 @@ CREATE UNIQUE INDEX "Payment_reservationId_key" ON "Payment"("reservationId");
 CREATE UNIQUE INDEX "User_email_key" ON "User"("email");
 
 -- AddForeignKey
-ALTER TABLE "RoomAmenties" ADD CONSTRAINT "RoomAmenties_roomId_fkey" FOREIGN KEY ("roomId") REFERENCES "Room"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "FieldAmenities" ADD CONSTRAINT "FieldAmenities_fieldId_fkey" FOREIGN KEY ("fieldId") REFERENCES "Field"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "RoomAmenties" ADD CONSTRAINT "RoomAmenties_amenitiesId_fkey" FOREIGN KEY ("amenitiesId") REFERENCES "Amenities"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "FieldAmenities" ADD CONSTRAINT "FieldAmenities_amenitiesId_fkey" FOREIGN KEY ("amenitiesId") REFERENCES "Amenities"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "Reservation" ADD CONSTRAINT "Reservation_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "Reservation" ADD CONSTRAINT "Reservation_roomId_fkey" FOREIGN KEY ("roomId") REFERENCES "Room"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "Reservation" ADD CONSTRAINT "Reservation_fieldId_fkey" FOREIGN KEY ("fieldId") REFERENCES "Field"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "Payment" ADD CONSTRAINT "Payment_reservationId_fkey" FOREIGN KEY ("reservationId") REFERENCES "Reservation"("id") ON DELETE CASCADE ON UPDATE CASCADE;

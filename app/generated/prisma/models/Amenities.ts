@@ -187,14 +187,14 @@ export type AmenitiesOrderByWithRelationInput = {
 
 export type AmenitiesWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  name?: string
   AND?: Prisma.AmenitiesWhereInput | Prisma.AmenitiesWhereInput[]
   OR?: Prisma.AmenitiesWhereInput[]
   NOT?: Prisma.AmenitiesWhereInput | Prisma.AmenitiesWhereInput[]
-  name?: Prisma.StringFilter<"Amenities"> | string
   createdAt?: Prisma.DateTimeFilter<"Amenities"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Amenities"> | Date | string
   FieldAmenities?: Prisma.FieldAmenitiesListRelationFilter
-}, "id">
+}, "id" | "name">
 
 export type AmenitiesOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
